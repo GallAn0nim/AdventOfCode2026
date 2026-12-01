@@ -1,0 +1,67 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+**/TestResults/
+**/*.user
+**/*.rsuser
+**/*.suo
+**/*.userprefs
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# VS Code
+/.vscode/
+
+# NuGet
+**/packages/
+*.nupkg
+
+# Node
+node_modules/
+
+# Build artifacts
+artifacts/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# AI assistants (Claude Code, Cursor, Copilot, etc.)
+.claude/
+**/.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+.mcp.json
+.caveman.json
+.caveman/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.aider*
+.continue/
+.codeium/
+.github/copilot-instructions.md
+AGENTS.md
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Local start script
+Start LudusLogicae.command
+
+# Advent of Code puzzle inputs (the author asks not to publish them)
+**/Challenges/**/input.txt

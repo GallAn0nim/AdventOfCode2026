@@ -1,0 +1,9 @@
+root = true
+
+[*.cs]
+csharp_prefer_braces = true:warning
+dotnet_diagnostic.IDE0011.severity = warning
+
+[{src/AdventOfCode2026.Api/Ai/**.cs,tests/AdventOfCode2026.Tests/Ai/**.cs}]
+csharp_prefer_braces = false
+dotnet_diagnostic.IDE0011.severity = none

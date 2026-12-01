@@ -1,0 +1,6 @@
+{
+  "partOne": "Passed",
+  "partTwo": "Passed",
+  "myApproach": "I used familiar LINQ: group the rows by their string value, then order the groups by count, and only parse the top three keys to int and multiply them.",
+  "whatILearnt": "In this case grouping by string takes longer than parsing everything to int first and working with numbers. Instead of GroupBy I could use CountBy, which allocates less memory. My solution is also not safe for very large numbers: Aggregate should start from 1L instead of 1, so the product is a long and does not overflow."
+}

@@ -1,0 +1,25 @@
+@host = http://localhost:5221
+
+GET {{host}}/api/info/aboutAdvent
+
+###
+
+GET {{host}}/api/info/myApproach
+
+###
+
+GET {{host}}/api/info/challenge/1/summary
+
+###
+
+GET {{host}}/api/humanAdvent/dayOne
+
+###
+
+GET {{host}}/api/aiAdvent
+
+###
+
+GET {{host}}/api/aiAdvent/1
+
+###
