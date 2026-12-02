@@ -15,7 +15,7 @@ public class DayTwoService(IOptions<DayTwoConfig> dayTwoConfig)
 
     public string SolvePartTwo(string input)
     {
-        var sortedInput = sortCode(input.Trim());
+        var sortedInput = SortCode(input.Trim());
 
         return CalculateSteps(sortedInput);
     }
@@ -28,7 +28,7 @@ public class DayTwoService(IOptions<DayTwoConfig> dayTwoConfig)
         foreach (var color in input)
         {
             var target = colors.IndexOf(color);
-            steps += ForwardModularDistance(currentPosition,target,colors.Length);
+            steps += ForwardModularDistance(currentPosition, target, colors.Length);
             currentPosition = target;
         }
 
@@ -42,7 +42,7 @@ public class DayTwoService(IOptions<DayTwoConfig> dayTwoConfig)
         return distance == 0 ? length : distance;
     }
 
-    private string sortCode(string input)
+    private string SortCode(string input)
     {
         var sorted = new string(input
             .OrderBy(color => colorOrder.IndexOf(color))
