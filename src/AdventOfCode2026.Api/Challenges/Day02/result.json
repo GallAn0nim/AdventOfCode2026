@@ -1,0 +1,6 @@
+{
+  "partOne": "Passed",
+  "partTwo": "Passed",
+  "myApproach": "Part one was harder for me than part two. The plan was easy: just calculate the distance between indexes, but then I realised I didn't know how to do it. A short lesson of maths and it was done. For the second part I prepared the order of colors that gives the longest path, rearranged the whole input in that order and reused the code from part one.",
+  "whatILearnt": "I learnt what circular distance is and how to calculate it: var distance = (targetPosition - currentPosition + length) % length; And of course the AI used a better approach for the second part: count the symbols and then operate on a much smaller data set instead of rearranging the whole input."
+}
