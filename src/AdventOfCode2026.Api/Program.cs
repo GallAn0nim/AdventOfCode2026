@@ -21,6 +21,11 @@ builder.Services.AddOptions<DayOneConfig>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 
+builder.Services.AddOptions<DayTwoConfig>()
+    .BindConfiguration(DayTwoConfig.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
 builder.Services.AddSingleton<PuzzleBenchmark>();
 builder.Services.AddSingleton<ChallengeStore>();
 builder.Services.AddSingleton<InfoService>();
