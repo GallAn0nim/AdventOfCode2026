@@ -4,18 +4,30 @@ namespace AdventOfCode2026.Api.Ai.Days;
 
 public sealed class AiDay05 : IAiPuzzle
 {
-    private const int MaxPresses = 3;
+    private const int PartOnePresses = 3;
+    private const int PartTwoScreenLimit = 9999;
 
     public int Day => 5;
 
-    public string SolvePartOne(string input)
+    public string SolvePartOne(string input) =>
+        SumReachable(input, maxPresses: PartOnePresses);
+
+    public string SolvePartTwo(string input) =>
+        SumReachable(input, screenLimit: PartTwoScreenLimit);
+
+    private static string SumReachable(string input, int maxPresses = int.MaxValue, int? screenLimit = null)
     {
         var buttons = input.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         var reached = new HashSet<BigInteger> { BigInteger.Zero };
         var newest = reached.ToList();
 
-        for (var press = 0; press < MaxPresses; press++)
-            newest = [.. newest.SelectMany(value => buttons.Select(button => Press(button, value))).Where(reached.Add)];
+        for (var press = 0; press < maxPresses && newest.Count > 0; press++)
+        {
+            newest = [.. newest
+                .SelectMany(value => buttons.Select(button => Press(button, value)))
+                .Where(value => screenLimit is null || value <= screenLimit)
+                .Where(reached.Add)];
+        }
 
         return reached.Aggregate(BigInteger.Add).ToString();
     }

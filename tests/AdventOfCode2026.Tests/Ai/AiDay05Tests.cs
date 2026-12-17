@@ -43,4 +43,21 @@ public class AiDay05Tests
 
         Assert.Equal("23055", Puzzle.SolvePartOne(input!));
     }
+
+    [Theory]
+    [InlineData("[9] [*9] [/2] [1->9] [oct] [bksp]", "35332647")]
+    [InlineData("[4096] [*2]", "12288")]
+    [InlineData("[9999] [*2]", "9999")]
+    public void PartTwo_Examples_ReturnSumWithinFourDigits(string buttons, string expected)
+    {
+        Assert.Equal(expected, Puzzle.SolvePartTwo(buttons));
+    }
+
+    [Fact]
+    public async Task PartTwo_PuzzleInput_ReturnsKnownAnswer()
+    {
+        var input = await new ChallengeStore().ReadInputAsync(5);
+
+        Assert.Equal("38595490", Puzzle.SolvePartTwo(input!));
+    }
 }
