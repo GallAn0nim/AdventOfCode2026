@@ -40,6 +40,20 @@ public class AiDay08Tests
         Assert.Equal("sgpnwrsgjdgpdrsg", Puzzle.SolvePartOne(input!));
     }
 
+    [Fact]
+    public void PartTwo_Example_ReturnsPassword()
+    {
+        Assert.Equal("edebcaac", Puzzle.SolvePartTwo(Describe("abcde", 60, 8)));
+    }
+
+    [Fact]
+    public async Task PartTwo_PuzzleInput_ReturnsKnownAnswer()
+    {
+        var input = await new ChallengeStore().ReadInputAsync(8);
+
+        Assert.Equal("wrrdpgjdnwgsgjdn", Puzzle.SolvePartTwo(input!));
+    }
+
     private static string Describe(string seed, int start, int length)
     {
         return $"Seed: {seed}\nPassword start: {start}\nPassword length: {length}\n";
