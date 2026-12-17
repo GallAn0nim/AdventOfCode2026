@@ -54,6 +54,46 @@ public class AiDay06Tests
         Assert.Equal("603", Puzzle.SolvePartOne(input!));
     }
 
+    [Fact]
+    public void Locate_Example_ReturnsCoordinates()
+    {
+        var knownLights = new Dictionary<int, (int X, int Y)> { [1] = (11, 20), [2] = (10, 22), [3] = (12, 20) };
+
+        Assert.Equal("12,22", AiDay06.Locate(Example, knownLights, 7));
+    }
+
+    [Theory]
+    [InlineData(0, 1, 2, 0, 0, 2, "2,2")]
+    [InlineData(0, 1, -2, 0, 0, 2, "-2,2")]
+    [InlineData(0, -1, 2, 0, 0, -2, "2,-2")]
+    [InlineData(0, -1, -2, 0, 0, -2, "-2,-2")]
+    [InlineData(1, 0, 0, 2, 2, 0, "2,2")]
+    [InlineData(-1, 0, 0, 2, -2, 0, "-2,2")]
+    [InlineData(1, 0, 0, -2, 2, 0, "2,-2")]
+    [InlineData(-1, 0, 0, -2, -2, 0, "-2,-2")]
+    public void Locate_EveryOrientation_ReturnsCoordinates(int x1, int y1, int x2, int y2, int x3, int y3, string expected)
+    {
+        var knownLights = new Dictionary<int, (int X, int Y)> { [1] = (x1, y1), [2] = (x2, y2), [3] = (x3, y3) };
+
+        Assert.Equal(expected, AiDay06.Locate(Example, knownLights, 7));
+    }
+
+    [Fact]
+    public void Locate_ImpossibleCoordinates_Throws()
+    {
+        var knownLights = new Dictionary<int, (int X, int Y)> { [1] = (0, 0), [2] = (9, 9), [3] = (0, 1) };
+
+        Assert.Throws<InvalidOperationException>(() => AiDay06.Locate(Example, knownLights, 7));
+    }
+
+    [Fact]
+    public async Task PartTwo_PuzzleInput_ReturnsKnownAnswer()
+    {
+        var input = await new ChallengeStore().ReadInputAsync(6);
+
+        Assert.Equal("27,45", Puzzle.SolvePartTwo(input!));
+    }
+
     private static string DescribeGrid(int[] lights, int size)
     {
         var lines = new List<string>();

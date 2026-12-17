@@ -4,11 +4,64 @@ public sealed class AiDay06 : IAiPuzzle
 {
     private const int GridCorners = 4;
     private const int CornerWires = 2;
+    private const int LightToLocate = 2026;
+
+    private static readonly Dictionary<int, (int X, int Y)> KnownLights = new()
+    {
+        [1] = (47, 30),
+        [2] = (29, 59),
+        [3] = (56, 35)
+    };
+
+    private static readonly Func<int, int, (int X, int Y)>[] Orientations =
+    [
+        (x, y) => (x, y), (x, y) => (-x, y), (x, y) => (x, -y), (x, y) => (-x, -y),
+        (x, y) => (y, x), (x, y) => (-y, x), (x, y) => (y, -x), (x, y) => (-y, -x)
+    ];
 
     public int Day => 6;
 
     // Only the middle of a square grid is equally far from all four corners, so the grid never has to be laid out.
     public string SolvePartOne(string input)
+    {
+        var distancesByCorner = MeasureFromCorners(input);
+
+        return distancesByCorner[0].Keys
+            .Single(light => distancesByCorner.Select(distances => distances[light]).Distinct().Count() == 1)
+            .ToString();
+    }
+
+    public string SolvePartTwo(string input) => Locate(input, KnownLights, LightToLocate);
+
+    public static string Locate(string input, IReadOnlyDictionary<int, (int X, int Y)> knownLights, int light)
+    {
+        var distancesByCorner = MeasureFromCorners(input);
+        var origin = distancesByCorner[0];
+        var originCorner = origin.Single(entry => entry.Value == 0).Key;
+        var adjacent = distancesByCorner[1..].MinBy(distances => distances[originCorner])!;
+        var side = adjacent[originCorner];
+        var (pivot, pivotTarget) = knownLights.First();
+
+        return Orientations
+            .Where(orient => knownLights.All(known => Place(orient, known.Key) == known.Value))
+            .Select(orient => Place(orient, light))
+            .Distinct()
+            .Select(position => $"{position.X},{position.Y}")
+            .Single();
+
+        (int X, int Y) Place(Func<int, int, (int X, int Y)> orient, int id)
+        {
+            var offset = orient(Across(id) - Across(pivot), Down(id) - Down(pivot));
+            return (pivotTarget.X + offset.X, pivotTarget.Y + offset.Y);
+        }
+
+        // Along the edge between two adjacent corners one distance grows as the other shrinks; going down grows both.
+        int Across(int id) => (origin[id] - adjacent[id] + side) / 2;
+
+        int Down(int id) => origin[id] - Across(id);
+    }
+
+    private static List<Dictionary<int, int>> MeasureFromCorners(string input)
     {
         var wires = ReadWires(input);
         var corners = wires.Keys.Where(light => wires[light].Count == CornerWires).ToList();
@@ -16,11 +69,7 @@ public sealed class AiDay06 : IAiPuzzle
         if (corners.Count != GridCorners)
             throw new FormatException($"Expected {GridCorners} corner lights, found {corners.Count}.");
 
-        var distancesByCorner = corners.Select(corner => MeasureDistances(wires, corner)).ToList();
-
-        return wires.Keys
-            .Single(light => distancesByCorner.Select(distances => distances[light]).Distinct().Count() == 1)
-            .ToString();
+        return [.. corners.Select(corner => MeasureDistances(wires, corner))];
     }
 
     private static Dictionary<int, HashSet<int>> ReadWires(string input)
