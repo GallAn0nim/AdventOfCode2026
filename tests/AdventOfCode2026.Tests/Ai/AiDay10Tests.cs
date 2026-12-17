@@ -65,4 +65,31 @@ public class AiDay10Tests
 
         Assert.Equal("47448391680", Puzzle.SolvePartOne(input!));
     }
+
+    [Theory]
+    [InlineData(FirstRegion, "21")]
+    [InlineData(SecondRegion, "16")]
+    [InlineData(ThirdRegion, "34")]
+    [InlineData(FirstRegion + "\n\n" + SecondRegion + "\n\n" + ThirdRegion + "\n", "11424")]
+    [InlineData("#####\n#@.S#\n#####", "2")]
+    [InlineData("########\n#@S#@S.#\n########", "1")]
+    [InlineData("#########\n#@S#@..S#\n#########", "3")]
+    public void PartTwo_Examples_ReturnProductOfBroadcasts(string regions, string expected)
+    {
+        Assert.Equal(expected, Puzzle.SolvePartTwo(regions));
+    }
+
+    [Fact]
+    public void PartTwo_RobotsNeverShelteredTogether_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => Puzzle.SolvePartTwo("#######\n#@S#S@#\n#######"));
+    }
+
+    [Fact]
+    public async Task PartTwo_PuzzleInput_ReturnsKnownAnswer()
+    {
+        var input = await new ChallengeStore().ReadInputAsync(10);
+
+        Assert.Equal("872606600", Puzzle.SolvePartTwo(input!));
+    }
 }
