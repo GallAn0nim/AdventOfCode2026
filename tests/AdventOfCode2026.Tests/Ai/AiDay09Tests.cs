@@ -72,4 +72,31 @@ public class AiDay09Tests
 
         Assert.Equal("8055225925", Puzzle.SolvePartOne(input!));
     }
+
+    [Theory]
+    [InlineData("F-7\n|#|\nL-J", "50104")]
+    [InlineData(SmallBoard, "662985")]
+    [InlineData(LargeBoard, "2663193")]
+    public void PartTwo_Examples_ReturnPrintTimeOfSingleLoop(string board, string expected)
+    {
+        Assert.Equal(expected, Puzzle.SolvePartTwo(board));
+    }
+
+    [Theory]
+    [InlineData("F7#F7\nLJ#LJ")]
+    [InlineData("..#..\n..#..")]
+    [InlineData("...\n...\n...")]
+    [InlineData(".....\n.....\n.....\n.....\n.....")]
+    public void PartTwo_NoSingleLoop_Throws(string board)
+    {
+        Assert.Throws<InvalidOperationException>(() => Puzzle.SolvePartTwo(board));
+    }
+
+    [Fact]
+    public async Task PartTwo_PuzzleInput_ReturnsKnownAnswer()
+    {
+        var input = await new ChallengeStore().ReadInputAsync(9);
+
+        Assert.Equal("8748049684", Puzzle.SolvePartTwo(input!));
+    }
 }
