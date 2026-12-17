@@ -32,10 +32,11 @@ public sealed class AiDay09 : IAiPuzzle
     public string SolvePartTwo(string input)
     {
         var board = ReadBoard(input);
-        var repaired = CloseSingleLoop(board, AllTiles(board))
-            ?? throw new InvalidOperationException("The traces cannot form a single loop.");
 
-        return SumPrintTimes(repaired);
+        if (!CloseSingleLoop(board))
+            throw new InvalidOperationException("The traces cannot be deduced to form a single loop.");
+
+        return SumPrintTimes(board);
     }
 
     // Every tile holds the shapes it can still be.
@@ -92,30 +93,15 @@ public sealed class AiDay09 : IAiPuzzle
     private static bool IsOnBoard(string[][] board, Tile tile) =>
         tile.Row >= 0 && tile.Row < board.Length && tile.Column >= 0 && tile.Column < board[tile.Row].Length;
 
-    // Alternates both deductions until they run dry, then tries the shapes of an open tile one by one.
-    private static string[][]? CloseSingleLoop(string[][] board, IEnumerable<Tile> tiles)
+    // Alternates both deductions until they run dry. They never guess, so a repaired board is the only one possible.
+    private static bool CloseSingleLoop(string[][] board)
     {
-        for (var changed = tiles.ToList(); changed.Count > 0;)
+        for (var changed = AllTiles(board).ToList(); changed.Count > 0;)
         {
-            if (!DeduceShapes(board, changed)) return null;
-            if (!AvoidSmallLoops(board, out changed)) return null;
+            if (!DeduceShapes(board, changed) || !AvoidSmallLoops(board, out changed)) return false;
         }
 
-        var openTiles = AllTiles(board).Where(tile => board[tile.Row][tile.Column].Length > 1).ToList();
-        if (openTiles.Count == 0) return board;
-
-        var guess = openTiles.MinBy(tile => board[tile.Row][tile.Column].Length);
-
-        foreach (var shape in board[guess.Row][guess.Column])
-        {
-            string[][] attempt = [.. board.Select(shapes => shapes.ToArray())];
-            attempt[guess.Row][guess.Column] = shape.ToString();
-            var neighbours = Sides.Select(guess.Next).Where(tile => IsOnBoard(board, tile));
-
-            if (CloseSingleLoop(attempt, neighbours) is { } repaired) return repaired;
-        }
-
-        return null;
+        return AllTiles(board).All(tile => board[tile.Row][tile.Column].Length == 1);
     }
 
     // Joins tiles that certainly connect into chains. Two ends of one chain must not meet before the chain holds

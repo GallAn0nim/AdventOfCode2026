@@ -86,8 +86,8 @@ public class AiDay09Tests
     [InlineData("F7#F7\nLJ#LJ")]
     [InlineData("..#..\n..#..")]
     [InlineData("...\n...\n...")]
-    [InlineData(".....\n.....\n.....\n.....\n.....")]
-    public void PartTwo_NoSingleLoop_Throws(string board)
+    [InlineData("....\n....\n....")]
+    public void PartTwo_NoDeducibleSingleLoop_Throws(string board)
     {
         Assert.Throws<InvalidOperationException>(() => Puzzle.SolvePartTwo(board));
     }
