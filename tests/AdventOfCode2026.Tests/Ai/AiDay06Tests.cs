@@ -40,10 +40,13 @@ public class AiDay06Tests
         Assert.Throws<InvalidOperationException>(() => Puzzle.SolvePartOne(DescribeGrid(lights, 4)));
     }
 
-    [Fact]
-    public void PartOne_IncompleteGrid_Throws()
+    [Theory]
+    [InlineData("1-2\n2-3\n")]
+    [InlineData("7-8\n6-9,8\n1-4,6\n5-6,2\n9-2,4\n3-1\n8-3\n")]
+    [InlineData(Example + "6-7\n")]
+    public void PartOne_IncompleteGrid_Throws(string manual)
     {
-        Assert.Throws<FormatException>(() => Puzzle.SolvePartOne("1-2\n2-3\n"));
+        Assert.Throws<FormatException>(() => Puzzle.SolvePartOne(manual));
     }
 
     [Fact]

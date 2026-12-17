@@ -66,8 +66,11 @@ public sealed class AiDay06 : IAiPuzzle
         var wires = ReadWires(input);
         var corners = wires.Keys.Where(light => wires[light].Count == CornerWires).ToList();
 
-        if (corners.Count != GridCorners)
-            throw new FormatException($"Expected {GridCorners} corner lights, found {corners.Count}.");
+        var side = (int)Math.Sqrt(wires.Count);
+        var wireEnds = wires.Values.Sum(neighbours => neighbours.Count);
+
+        if (corners.Count != GridCorners || side * side != wires.Count || wireEnds != 4 * side * (side - 1))
+            throw new FormatException("The manual does not describe a complete square grid.");
 
         return [.. corners.Select(corner => MeasureDistances(wires, corner))];
     }
