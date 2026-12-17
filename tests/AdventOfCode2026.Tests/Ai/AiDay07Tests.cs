@@ -59,4 +59,33 @@ public class AiDay07Tests
 
         Assert.Equal("19959,11185", Puzzle.SolvePartOne(input!));
     }
+
+    [Theory]
+    [InlineData("X is at 123,-456", "123,-456")]
+    [InlineData("X is -2,+8 from P\nP is at 123,456", "121,464")]
+    [InlineData("P is at 10,20\nP is +3,-4 from X", "7,24")]
+    [InlineData("P is at 5,5\nP is between X and Q\nQ is at 0,0", "10,10")]
+    [InlineData("X is between P and Q\nP is +2,+4 from X\nQ is at 10,20", "12,24")]
+    [InlineData("X is +1,+1 from LOST\nX is at 3,4\nA is +0,-0 from B", "3,4")]
+    public void PartTwo_SolvableInstructions_ReturnCoordinatesOfX(string instructions, string expected)
+    {
+        Assert.Equal(expected, Puzzle.SolvePartTwo(instructions));
+    }
+
+    [Theory]
+    [InlineData("X is +1,+1 from LOST")]
+    [InlineData("X is +1,+1 from P\nP is -1,-1 from X")]
+    [InlineData("X is between P and Q\nP is at 0,0\nQ is at 1,2")]
+    public void PartTwo_UnsolvableInstructions_Throw(string instructions)
+    {
+        Assert.Throws<InvalidOperationException>(() => Puzzle.SolvePartTwo(instructions));
+    }
+
+    [Fact]
+    public async Task PartTwo_PuzzleInput_ReturnsKnownAnswer()
+    {
+        var input = await new ChallengeStore().ReadInputAsync(7);
+
+        Assert.Equal("17537,13787", Puzzle.SolvePartTwo(input!));
+    }
 }
