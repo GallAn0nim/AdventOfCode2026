@@ -27,6 +27,12 @@ public class AiDay08Tests
     }
 
     [Fact]
+    public void PartOne_SeedTooShortToExtend_Throws()
+    {
+        Assert.Throws<FormatException>(() => Puzzle.SolvePartOne(Describe("a", 3, 1)));
+    }
+
+    [Fact]
     public async Task PartOne_PuzzleInput_ReturnsKnownAnswer()
     {
         var input = await new ChallengeStore().ReadInputAsync(8);

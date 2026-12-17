@@ -2,6 +2,8 @@ namespace AdventOfCode2026.Api.Ai.Days;
 
 public sealed class AiDay08 : IAiPuzzle
 {
+    private const int ShortestSeed = 2;
+
     public int Day => 8;
 
     public string SolvePartOne(string input)
@@ -10,10 +12,14 @@ public sealed class AiDay08 : IAiPuzzle
             .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(line => line.Split(": "))
             .ToDictionary(pair => pair[0], pair => pair[1]);
+        var seed = parameters["Seed"];
         var start = long.Parse(parameters["Password start"]);
         var length = int.Parse(parameters["Password length"]);
 
-        return ReadPassword(parameters["Seed"], start, length);
+        if (seed.Length < ShortestSeed)
+            throw new FormatException($"Step 2 needs a seed of at least {ShortestSeed} letters.");
+
+        return ReadPassword(seed, start, length);
     }
 
     private static string ReadPassword(string seed, long start, int length) =>
